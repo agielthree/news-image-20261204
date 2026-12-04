@@ -298,6 +298,23 @@ def main():
                                story, 2, 2))
     y = max(ends) + 16
     cv.hline(M, y, CW, INK, 2)
+    y += 16
+    # --- the day in numbers: fill the page foot with story-derived stats --
+    cv.text(M, y, "THE DAY IN NUMBERS", 2, RED)
+    y += 7 * 2 + 10
+    stats = [
+        ("5.5", "MAGNITUDE OF THE QUAKE IN CENTRAL TURKEY"),
+        ("$2.8BN", "UN APPEAL TO FIGHT HUNGER IN THE HORN OF AFRICA"),
+        ("2030", "CANADA DROPS ITS 2030 CLIMATE TARGET"),
+    ]
+    for i, (num, cap) in enumerate(stats):
+        sx = M + i * (col3 + gap3)
+        cv.text(sx, y, num, 3, RED)
+        cv.paragraph(sx, y + 7 * 3 + 6, cap, 2, col3, INK,
+                     leading=7 * 2 + 5)
+    y += 7 * 3 + 6 + 2 * (7 * 2 + 5)
+    y += 16
+    cv.hline(M, y, CW, INK, 2)
     y += 12
     cv.text_centered(y, "SIX STORIES FROM FRIDAY 4 DECEMBER 2026", 2, GREY)
 
